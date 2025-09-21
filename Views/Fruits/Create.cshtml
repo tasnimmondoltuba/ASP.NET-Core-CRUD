@@ -1,0 +1,118 @@
+﻿
+@model MyProject.Models.Fruits
+
+
+<h4 class="text-center fw-bolder m-4">Fruits</h4>
+
+<div style="background-color:bisque;border-radius: 10px;" class="row ">
+    <div class="col-md-4 m-4">
+        <form asp-action="Create" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group mb-2">
+                <label asp-for="Name" class="control-label fw-bold">Enter Fruit Name</label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-2">
+                <label asp-for="Image" class="control-label fw-bold">Enter Fruit Image</label>
+                <input asp-for="Image" class="form-control" />
+                <span asp-validation-for="Image" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-2">
+                <label asp-for="Price" class="control-label fw-bold">Enter Fruit Price</label>
+                <input asp-for="Price" class="form-control" />
+                <span asp-validation-for="Price" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check mb-2">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="IsAvailable" /> @Html.DisplayNameFor(model => model.IsAvailable)
+                </label>
+            </div>
+            <div class="form-group mb-2">
+                <label asp-for="BuyDate" class="control-label fw-bold">Enter Buy Date</label>
+                <input asp-for="BuyDate" class="form-control" />
+                <span asp-validation-for="BuyDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-2">
+                <button class="add_fruitsales btn btn-outline-success mt-2 text-dark fw-bold"> Add Sales</button>
+            </div>
+
+            <div id="addzonefruitsalese" class="form-group mt-2">
+
+
+
+            </div>
+            <div class="form-group mb-2">
+                <input type="submit" id="mysubmit" value="Create" class="mt-2 btn btn-outline-info text-dark fw-bold" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="mt-4 btn btn-outline-warning">
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+
+<script>
+    $(document).ready(function(){
+
+        $.ajax('/Fruits/Add_fruitSale',{
+            type: 'GET',
+            success: function (data) {
+                $('#addzonefruitsalese').html(data);
+            },
+            error: function (xhr, status, error) {
+                console.error('Error fetching add_fruitSale:', error);
+            }
+
+        });
+
+        $("body").on("click",".add_fruitsales",function(e){
+           e.preventDefault();
+
+            $.ajax('/Fruits/Add_fruitSale',{
+                type: 'GET',
+                success: function (data) {
+                    $('#addzonefruitsalese').append(data);
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error fetching add_fruitSale:', error);
+                }
+
+            });
+           
+		});
+
+         $("body").on("click",".delete_create",function(e){
+           e.preventDefault();
+
+		  $(this).closest('.row').remove();
+
+        });
+
+
+        $("body").on("mouseover","#mysubmit",function (e){
+
+            $('#addzonefruitsalese').children().each(function(index, element) {
+            
+               var e1 =  $(element).find('input[name="FruitsSales[0].SalesAmount"]');
+               $(e1).attr("name","FruitsSales["+index+"].SalesAmount");
+
+                var e2 =  $(element).find('input[name="FruitsSales[0].UOM"]');
+               $(e2).attr("name","FruitsSales["+index+"].UOM");
+            
+            });
+           
+        
+        });
+
+
+
+    });
+</script>

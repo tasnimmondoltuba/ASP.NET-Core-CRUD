@@ -1,0 +1,27 @@
+﻿@model MyProject.Models.Fruits
+
+@{
+	Layout = null;
+}
+
+<div class="row">
+    <div class="col-md-4">
+        
+            <div class="form-group">
+            <label asp-for="FruitsSales[0].SalesAmount" class="fw-bold" >Amount</label>
+            <input asp-for="FruitsSales[0].SalesAmount"  />
+            <span asp-validation-for="FruitsSales[0].SalesAmount" ></span>
+            </div>
+            <div class="form-group">
+            <label asp-for="FruitsSales[0].UOM" class="fw-bold">UOM</label>
+            <input asp-for="FruitsSales[0].UOM"  />
+            <span asp-validation-for="FruitsSales[0].UOM" ></span>
+            </div>
+        <div class="form-group">
+            <button class=" mt-2 delete_create btn btn-outline-danger text-dark fw-bold">Delete</button>
+        </div>
+
+           
+    </div>
+</div>
+
